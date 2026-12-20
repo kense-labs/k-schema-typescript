@@ -1,6 +1,6 @@
 # k-schema-typescript
 
-K0392 · 前端类型导出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0392 · 前端类型导出 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 前端 TypeScript 接口确定性生成器 (export interface Name { field?: type; })，校验标识符与源类型映射，同一输入重复生成字节完全一致。
 
@@ -11,7 +11,7 @@ K0392 · 前端类型导出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_typescript;`：
 
 ```sh
-k add kense-labs/k-schema-typescript --version "^0.1.0"
+k add kense-labs/k-schema-typescript --version "^0.1.1"
 k lock
 k audit
 ```
