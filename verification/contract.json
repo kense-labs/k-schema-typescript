@@ -2,7 +2,7 @@
   "scope": "前端 TypeScript 接口确定性生成器 (export interface Name { field?: type; })，校验标识符与源类型映射，同一输入重复生成字节完全一致。",
   "domain": "覆盖合法/非法接口名、可选字段 ? 修饰与支持/不支持字段类型共 32 组样本。",
   "mutant": [
-    "if !core::is_ident(iface_name) {",
-    "if !core::is_ident(iface_name) && false {"
+    "if !schema_typescript_core::is_ident(iface_name) {",
+    "if !schema_typescript_core::is_ident(iface_name) && false {"
   ]
 }

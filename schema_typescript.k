@@ -1,7 +1,7 @@
 namespace schema_typescript;
 
 import std;
-import .internal.core;
+import .internal.schema_typescript_core;
 
 struct TsFieldSpec {
     name:     u8[..23] = "",
@@ -23,7 +23,7 @@ fn typescript_diagnostic(rc: i64) -> const u8[:] {
 
 fn export_type(iface_name: const u8[:], fields: const TsFieldSpec[:], out: TsOutput&) -> i64 {
     out = TsOutput { .. };
-    if !core::is_ident(iface_name) {
+    if !schema_typescript_core::is_ident(iface_name) {
         return 1;
     }
     var buf = str("export interface ");
@@ -31,10 +31,10 @@ fn export_type(iface_name: const u8[:], fields: const TsFieldSpec[:], out: TsOut
     buf.append(" {\n");
     for i in fields.len {
         let f = fields[i];
-        if !core::is_ident(f.name[..]) {
+        if !schema_typescript_core::is_ident(f.name[..]) {
             return 1;
         }
-        let ts_t = core::map_ts_type(f.src_type[..]);
+        let ts_t = schema_typescript_core::map_ts_type(f.src_type[..]);
         if ts_t.len == 0 {
             return 2;
         }

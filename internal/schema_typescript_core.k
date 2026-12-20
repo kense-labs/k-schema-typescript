@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_typescript_core;
 
 import std;
 
