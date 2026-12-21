@@ -2,7 +2,7 @@ namespace schema_typescript_core;
 
 import std;
 
-fn is_ident(s: const u8[:]) -> bool {
+inline fn is_ident(s: const u8[:]) -> bool {
     if s.len == 0 || s.len > 31 { return false; }
     let b0 = s[0];
     if !((b0 >= 65 && b0 <= 90) || (b0 >= 97 && b0 <= 122) || b0 == 95) {
@@ -17,7 +17,7 @@ fn is_ident(s: const u8[:]) -> bool {
     return true;
 }
 
-fn map_ts_type(t: const u8[:]) -> const u8[:] {
+inline fn map_ts_type(t: const u8[:]) -> const u8[:] {
     if t == "i64" || t == "f64" { return "number"; }
     if t == "str" || t == "string" { return "string"; }
     if t == "bool" { return "boolean"; }

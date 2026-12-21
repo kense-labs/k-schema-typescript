@@ -14,14 +14,14 @@ struct TsOutput {
     field_count: i64       = 0,
 }
 
-fn typescript_diagnostic(rc: i64) -> const u8[:] {
+inline fn typescript_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_identifier"; }
     if rc == 2 { return "unsupported_field_type"; }
     return "output_overflow";
 }
 
-fn export_type(iface_name: const u8[:], fields: const TsFieldSpec[:], out: TsOutput&) -> i64 {
+inline fn export_type(iface_name: const u8[:], fields: const TsFieldSpec[:], out: TsOutput&) -> i64 {
     out = TsOutput { .. };
     if !schema_typescript_core::is_ident(iface_name) {
         return 1;
