@@ -3,8 +3,12 @@
 建议导入名为 `schema_typescript`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-export_type(input, options) -> Result
-typescript_diagnostic(error) -> Diagnostic
+export_type(iface_name, fields, out) -> i64
+export_readonly_type(iface_name, fields, out) -> i64
+export_type_alias(alias_name, src_type, out) -> i64
+is_valid_ts_ident(name) -> bool
+map_ts_type(src_type) -> const u8[:]
+typescript_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -2,6 +2,12 @@
 
 All notable changes to `k-schema-typescript` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `export_readonly_type`, `export_type_alias`, `is_valid_ts_ident`, and `map_ts_type`.
+- Extended TypeScript type mapping with `i32`, `u64`, `f32`, `u8[]`, `null`, and `any`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

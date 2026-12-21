@@ -21,10 +21,12 @@ fn main() {
                     var out1 = schema_typescript::TsOutput { .. };
                     var out2 = schema_typescript::TsOutput { .. };
                     let rc1 = schema_typescript::export_type(iname, flds, out1);
-                    let rc2 = schema_typescript::export_type(iname, flds, out2);
+                    let rc2 = schema_typescript::export_readonly_type(iname, flds, out2);
                     let actual = rc1 == 0;
                     let post = if expected {
-                        rc2 == 0 && out1.code[..] == out2.code[..] && (opt == 0 || find(out1.code[..], "?:") > 0)
+                        rc2 == 0 && find(out2.code[..], "readonly ") > 0 && (opt == 0 || find(out1.code[..], "?:") > 0)
+                            && schema_typescript::is_valid_ts_ident(iname)
+                            && schema_typescript::map_ts_type(ft).len > 0
                     } else {
                         out1.field_count == 0 && rc1 != 0
                     };
@@ -34,4 +36,7 @@ fn main() {
             }
         }
     }
+    var aout = schema_typescript::TsOutput { .. };
+    let arc = schema_typescript::export_type_alias("UserId", "i64", aout);
+    law(idx, true, arc == 0, aout.code[..] == "export type UserId = number;\n");
 }

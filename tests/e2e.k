@@ -32,5 +32,19 @@ fn main() {
     assert(schema_typescript::export_type("BigIface", f_big, out) == 3);
     assert(schema_typescript::typescript_diagnostic(2) == "unsupported_field_type");
     assert(schema_typescript::typescript_diagnostic(3) == "output_overflow");
+
+    assert(schema_typescript::is_valid_ts_ident("User_1"));
+    assert(!schema_typescript::is_valid_ts_ident("1User"));
+    assert(schema_typescript::map_ts_type("u8[]") == "Uint8Array");
+    assert(schema_typescript::map_ts_type("i32") == "number");
+    assert(schema_typescript::map_ts_type("blob") == "");
+
+    assert(schema_typescript::export_readonly_type("Flag", f_bool, out) == 0);
+    assert(out.code[..] == "export interface Flag {\n  readonly active: boolean;\n}\n");
+
+    assert(schema_typescript::export_type_alias("UserId", "i64", out) == 0);
+    assert(out.code[..] == "export type UserId = number;\n");
+    assert(schema_typescript::export_type_alias("9Bad", "i64", out) == 1);
+    assert(schema_typescript::export_type_alias("BadT", "blob", out) == 2);
     print("E2E OK");
 }

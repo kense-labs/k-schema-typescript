@@ -21,14 +21,23 @@ inline fn typescript_diagnostic(rc: i64) -> const u8[:] {
     return "output_overflow";
 }
 
-inline fn export_type(iface_name: const u8[:], fields: const TsFieldSpec[:], out: TsOutput&) -> i64 {
+inline fn is_valid_ts_ident(name: const u8[:]) -> bool {
+    return schema_typescript_core::is_ident(name);
+}
+
+inline fn map_ts_type(src_type: const u8[:]) -> const u8[:] {
+    return schema_typescript_core::map_ts_type(src_type);
+}
+
+inline fn _export_iface(iface_name: const u8[:], fields: const TsFieldSpec[:], readonly_fields: bool, out: TsOutput&) -> i64 {
     out = TsOutput { .. };
     if !schema_typescript_core::is_ident(iface_name) {
         return 1;
     }
-    var buf = str("export interface ");
-    buf.append(iface_name);
-    buf.append(" {\n");
+    var code: u8[..255] = "";
+    if !schema_typescript_core::append_checked(code, "export interface ") { return 3; }
+    if !schema_typescript_core::append_checked(code, iface_name) { return 3; }
+    if !schema_typescript_core::append_checked(code, " {\n") { return 3; }
     for i in fields.len {
         let f = fields[i];
         if !schema_typescript_core::is_ident(f.name[..]) {
@@ -38,19 +47,47 @@ inline fn export_type(iface_name: const u8[:], fields: const TsFieldSpec[:], out
         if ts_t.len == 0 {
             return 2;
         }
-        buf.append("  ");
-        buf.append(f.name[..]);
-        if f.optional {
-            buf.push(63);
+        if readonly_fields {
+            if !schema_typescript_core::append_checked(code, "  readonly ") { return 3; }
+        } else {
+            if !schema_typescript_core::append_checked(code, "  ") { return 3; }
         }
-        buf.append(": ");
-        buf.append(ts_t);
-        buf.append(";\n");
+        if !schema_typescript_core::append_checked(code, f.name[..]) { return 3; }
+        if f.optional {
+            if !schema_typescript_core::append_checked(code, "?") { return 3; }
+        }
+        if !schema_typescript_core::append_checked(code, ": ") { return 3; }
+        if !schema_typescript_core::append_checked(code, ts_t) { return 3; }
+        if !schema_typescript_core::append_checked(code, ";\n") { return 3; }
     }
-    buf.append("}\n");
-    if buf.len > 255 {
-        return 3;
+    if !schema_typescript_core::append_checked(code, "}\n") { return 3; }
+    out = TsOutput { code: code[..], field_count: fields.len };
+    return 0;
+}
+
+inline fn export_type(iface_name: const u8[:], fields: const TsFieldSpec[:], out: TsOutput&) -> i64 {
+    return _export_iface(iface_name, fields, false, out);
+}
+
+inline fn export_readonly_type(iface_name: const u8[:], fields: const TsFieldSpec[:], out: TsOutput&) -> i64 {
+    return _export_iface(iface_name, fields, true, out);
+}
+
+inline fn export_type_alias(alias_name: const u8[:], src_type: const u8[:], out: TsOutput&) -> i64 {
+    out = TsOutput { .. };
+    if !schema_typescript_core::is_ident(alias_name) {
+        return 1;
     }
-    out = TsOutput { code: buf[..], field_count: fields.len };
+    let ts_t = schema_typescript_core::map_ts_type(src_type);
+    if ts_t.len == 0 {
+        return 2;
+    }
+    var code: u8[..255] = "";
+    if !schema_typescript_core::append_checked(code, "export type ") { return 3; }
+    if !schema_typescript_core::append_checked(code, alias_name) { return 3; }
+    if !schema_typescript_core::append_checked(code, " = ") { return 3; }
+    if !schema_typescript_core::append_checked(code, ts_t) { return 3; }
+    if !schema_typescript_core::append_checked(code, ";\n") { return 3; }
+    out = TsOutput { code: code[..], field_count: 1 };
     return 0;
 }
