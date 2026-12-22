@@ -4,5 +4,12 @@
   "mutant": [
     "if !schema_typescript_core::is_ident(iface_name) {",
     "if !schema_typescript_core::is_ident(iface_name) && false {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 33,
+    "prefix": 32,
+    "previousFull": 32,
+    "previousSource": "c9711f47683f68d074a7d57c6386bba4c1698e45",
+    "preservedRowsSha256": "55e546920afe74baede70209de219ebaa8fec2892a2be54d2427efd4ead57ff9"
+  }
 }
