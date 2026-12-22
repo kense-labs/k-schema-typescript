@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `c9711f47683f68d074a7d57c6386bba4c1698e45`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3dd839fe44fbf3da27266fc936697cf6c39c5147`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为前端 TypeScript 接口确定性生成器 (export interface Name { field?: type; })，校验标识符与源类型映射，同一输入重复生成字节完全一致。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 6 个，为假的有 26 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 7 个，为假的有 26 个。
 - 输入边界为覆盖合法/非法接口名、可选字段 ? 修饰与支持/不支持字段类型共 32 组样本。
-- 契约文件 SHA-256 为 `06d6c155bc90a4258494fd8ca755bdc5426a884c5e4180a4d7989e1f810d96ea`。
+- 契约文件 SHA-256 为 `369236f85a65e9e11fca9eef67d55b0f77b531265747cfa7dd2b9f68a2054f9f`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
